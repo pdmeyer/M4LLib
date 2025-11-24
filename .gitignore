@@ -10,6 +10,7 @@ build/
 *.min.js
 
 # IDE and editor files
+.cursorrules
 .vscode/
 .idea/
 *.swp
