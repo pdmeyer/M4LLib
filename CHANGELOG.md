@@ -5,7 +5,7 @@ All notable changes to this project will be documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
-## [Unreleased]
+## [0.0.3] - 2025-11-24
 
 ### Added
 - Initial project structure and documentation
@@ -15,9 +15,32 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - MIDI clip management functions
 - Track and device management utilities
 - Task scheduling and deferral functionality
+- **PropertyObserver class**: New observer for monitoring property changes on Live objects
+- **BaseObserver class**: Base class providing shared functionality for observer classes
+- **dumpNotesToEndOfSessionClipsForTrack()**: New method for dumping notes to the end of session clips for a track
+- **createMidiClipAndAddNotes()**: New helper method for creating MIDI clips and adding notes
+- **getIndexOfLastClipSlotWithClipForTrack()**: New helper method to find the index of the last clip slot with a clip
+- **getClipSlotsForTrack()**: New helper method to get all clip slots for a track
+- **getLengthFromIdArray()**: New utility method to get the number of objects in an array of Live Object IDs
+- **getItemFromIdArray()**: New utility method to get an item from an array of Live Object IDs by index
+- **validateObjectType()**: New validation utility to ensure an object is a LiveAPI object of a specific type
+- **ParameterReference enhancements**: Added support for custom device paths via `devicePath` property and improved validation
 
 ### Changed
-- N/A
+- **IdObserver refactored**: Now extends BaseObserver, uses `callbackData` object instead of `args` array
+- **IdObserver constructor**: Now accepts `pathOrId` (string or number) instead of just `path` (string)
+- **IdObserver methods**: `getId()` and `getPath()` converted to getters (`id` and `path` properties)
+- **IdObserver active state**: `isActive()` method replaced with `active` getter property
+- **getItemIndexFromPath()**: Now returns a number instead of a string
+- **dumpNotesToNextEmptyClipForTrack()**: Refactored to use `createNewEmptyClipSlotForTrack()` helper method
+- **createNewEmptyClipSlotForTrack()**: Simplified implementation using helper methods (`getPathFromId()`, `createNewSceneAtBottom()`, `getIdFromPath()`)
+- **getNextEmptyClipSlotIdForTrack()**: Improved error handling with try-catch blocks
+- **createNewEmptyMidiClip()**: Added object type validation using `validateObjectType()`
+- **conformIdArray()**: Enhanced with comprehensive error handling and validation
+- **getPropertiesForChildren()**: Added validation to ensure children exist before processing
+- **getPropertiesForObjects()**: Added validation to ensure idArray is a non-empty array
+- **getDeviceParameterNames()**: Added device ID validation
+- **getDeviceParameterInfo()**: Added device ID validation and check to ensure device ID is not 0
 
 ### Deprecated
 - N/A
@@ -26,10 +49,24 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - N/A
 
 ### Fixed
-- N/A
+- **getItemIndexFromPath()**: Fixed return type to return number instead of string for consistency
 
 ### Security
 - N/A
+
+## [0.0.2] - 2025-08-24
+
+### Added
+- HTML API reference
+
+### Changed
+- Reorganized project structure
+
+
+### Deprecated
+- N/A
+
+### Removed
 
 ## [0.0.1] - 2025-08-23
 
@@ -60,17 +97,3 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - Memory management with proper `freepeer()` calls
 - JSDoc documentation for all methods
 - Error handling with descriptive messages
-
-## [0.0.2] - 2025-08-24
-
-### Added
-- HTML API reference
-
-### Changed
-- Reorganized project structure
-
-
-### Deprecated
-- N/A
-
-### Removed
