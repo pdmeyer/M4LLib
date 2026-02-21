@@ -32,7 +32,7 @@ LiveAPI lifecycle and providing a clean interface for monitoring property change
 **Access**: private  
 
 * [M4LLib](#M4LLib) ℗
-            * [.conformId(id)](#M4LLib.conformId) ⇒ <code>number</code>
+    * [.conformId(id)](#M4LLib.conformId) ⇒ <code>number</code>
     * [.iterateIds(id_array, callback)](#M4LLib.iterateIds) ⇒ <code>Array</code>
     * [.withLiveAPI(pathOrId, operation, [context], [args], [methodName])](#M4LLib.withLiveAPI) ⇒ <code>\*</code>
     * [.defer(fn, [context], [args], [delay])](#M4LLib.defer)
