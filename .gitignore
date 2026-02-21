@@ -51,3 +51,5 @@ temp/
 # Backup files
 *.bak
 *.backup
+
+.cursorrules
